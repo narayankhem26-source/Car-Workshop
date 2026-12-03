@@ -8,6 +8,22 @@
 
 **SmartFactory MES** is a full-stack, industrial-grade **Manufacturing Execution System (MES)** inspired by modern SCADA control consoles. Built with pure **HTML5, CSS3, PHP (PDO), MariaDB/MySQL, and Vanilla JavaScript**, it runs locally on **XAMPP** with zero external frameworks, CDNs, or paid services.
 
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="SmartFactory MES — Live SCADA Operations Dashboard" width="100%">
+</p>
+
+---
+
+## Visual Showcase
+
+| 3D Split-Panel Industrial Login | Work Orders & Progress Tracking |
+| :---: | :---: |
+| ![SmartFactory MES Login](docs/screenshots/login.png) | ![SmartFactory MES Work Orders](docs/screenshots/work-orders.png) |
+
+| SQL-Aggregated Reports & CSV Export |
+| :---: |
+| ![SmartFactory MES Reports & Analytics](docs/screenshots/reports.png) |
+
 ---
 
 ## Highlights & Capabilities
