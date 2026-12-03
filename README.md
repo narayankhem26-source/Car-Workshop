@@ -1,5 +1,6 @@
 # SmartFactory MES — Manufacturing Execution System
 
+[![SmartFactory MES CI](https://github.com/rabigupta-123/Car_workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/rabigupta-123/Car_workshop/actions/workflows/ci.yml)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-10.4%2B-003545?style=for-the-badge&logo=mariadb&logoColor=white)
 ![PDO](https://img.shields.io/badge/Database-PDO%20Prepared%20Statements-3295FF?style=for-the-badge)
