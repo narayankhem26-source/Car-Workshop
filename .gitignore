@@ -1,0 +1,11 @@
+# Exclude duplicate submission bundle & archive from source repo
+SmartFactory_MES_Submission/
+SmartFactory_MES_Submission.zip
+
+# Temporary, log, and OS files
+*.log
+*.tmp
+*.bak
+*cookie*.txt
+.DS_Store
+Thumbs.db
