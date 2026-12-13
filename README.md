@@ -1,17 +1,42 @@
+<div align="center">
+
 # SmartFactory MES — Manufacturing Execution System
 
-[![SmartFactory MES CI](https://github.com/rabigupta-123/Car_workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/rabigupta-123/Car_workshop/actions/workflows/ci.yml)
+**Enterprise-grade SCADA-inspired Manufacturing Execution System built with PHP 8.2 (PDO), MariaDB, HTML5, CSS3, and Vanilla JavaScript.**
+
+[![SmartFactory MES CI](https://github.com/narayankhem26-source/Car-Workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/narayankhem26-source/Car-Workshop/actions/workflows/ci.yml)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-10.4%2B-003545?style=for-the-badge&logo=mariadb&logoColor=white)
 ![PDO](https://img.shields.io/badge/Database-PDO%20Prepared%20Statements-3295FF?style=for-the-badge)
 ![XAMPP](https://img.shields.io/badge/Server-XAMPP%20Ready-FB7A24?style=for-the-badge&logo=xampp&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Frontend-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-42D392?style=for-the-badge)
 
-**SmartFactory MES** is a full-stack, industrial-grade **Manufacturing Execution System (MES)** inspired by modern SCADA control consoles. Built with pure **HTML5, CSS3, PHP (PDO), MariaDB/MySQL, and Vanilla JavaScript**, it runs locally on **XAMPP** with zero external frameworks, CDNs, or paid services.
+</div>
 
 <p align="center">
   <img src="docs/screenshots/dashboard.png" alt="SmartFactory MES — Live SCADA Operations Dashboard" width="100%">
 </p>
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Visual Showcase](#visual-showcase)
+- [Core Modules & Features](#core-modules--features)
+- [Role-Based Access Control (RBAC)](#role-based-access-control-rbac)
+- [Database Architecture](#database-architecture-smartfactory_mes)
+- [Security Controls](#security-controls)
+- [Quick Start (XAMPP)](#quick-start-xampp)
+- [Project Structure](#project-structure)
+- [Automated CI & Verification](#automated-ci--verification)
+- [Documentation Guides](#documentation-guides)
+
+---
+
+## Overview
+
+**SmartFactory MES** digitizes shop-floor manufacturing operations in a single responsive web console—tracking equipment readiness, scheduling work orders, recording transactional shift production, managing machine downtime, and generating SQL-aggregated reports with CSV export.
+
+It runs locally on **XAMPP** with **zero external frameworks, CDNs, or paid services**.
 
 ---
 
@@ -27,7 +52,7 @@
 
 ---
 
-## Highlights & Capabilities
+## Core Modules & Features
 
 - **3D-Inspired SCADA Dashboard (`smartfactory/dashboard/index.php`)**:
   - 6-in-one-line 3D KPI cards (Overall Production, Active/Running Machines, Completed Work Orders, Rejected Production, Under Maintenance, Active Downtime) powered 100% by live SQL aggregates.
@@ -39,6 +64,21 @@
 - **Downtime Management (`smartfactory/downtime/`)**: Log active or historical breakdowns, automatically switch machines to `Maintenance`, resolve incidents with automatic duration calculation, and restore machines to `Active`.
 - **Reports & CSV Export (`smartfactory/reports/`)**: 7 SQL-aggregated reports (Daily, Weekly, Monthly Production, Rejected Products, Machine Performance, Downtime History, Work Order Completion) with live bar charts, date-range filtering, and formula-injection-safe CSV export.
 - **Role-Based User Management (`smartfactory/users/`)**: Admin user directory, bcrypt password hashing, role assignment (`Admin`, `Supervisor`, `Operator`), and safe deletion (blocks self-deletion and deleting the last Admin).
+
+---
+
+## Role-Based Access Control (RBAC)
+
+| Module / Action | Admin | Supervisor | Operator |
+|---|:---:|:---:|:---:|
+| Operations Dashboard | ✅ | ✅ | ✅ |
+| View Machines & Work Orders | ✅ | ✅ | ✅ |
+| Create / Edit / Delete Machines | ✅ | ✅ | ❌ |
+| Create / Edit / Delete Work Orders | ✅ | ✅ | ❌ |
+| Log Production & View History | ✅ | ✅ | ✅ |
+| Report & Resolve Downtime | ✅ | ✅ | ✅ |
+| Reports & CSV Export | ✅ | ✅ | ❌ |
+| User Management | ✅ | ❌ | ❌ |
 
 ---
 
@@ -111,7 +151,7 @@ erDiagram
 ## Security Controls
 
 | Layer | Implementation |
-|-------|----------------|
+|---|---|
 | **SQL Injection Prevention** | 100% PDO prepared statements (`PDO::ATTR_EMULATE_PREPARES => false`) |
 | **Password Security** | `password_hash(..., PASSWORD_DEFAULT)` (bcrypt) & `password_verify()` |
 | **Session Security** | `httponly`, `samesite=Lax`, `use_strict_mode=1`, `session_regenerate_id(true)`, 30-min idle timeout, `session_destroy()` + cookie expiry on logout |
@@ -125,7 +165,11 @@ erDiagram
 
 ## Quick Start (XAMPP)
 
-1. **Clone or copy** the `smartfactory/` directory into your XAMPP web root:
+1. **Clone the repository** and copy `smartfactory/` into your XAMPP web root:
+   ```bash
+   git clone https://github.com/narayankhem26-source/Car-Workshop.git
+   ```
+   Copy `Car-Workshop/smartfactory/` to:
    ```text
    C:\xampp\htdocs\smartfactory\
    ```
@@ -140,11 +184,11 @@ erDiagram
 
 ### Demo Login Accounts
 
-| Role           | Email                             | Password    | Access Level |
-|----------------|-----------------------------------|-------------|--------------|
-| **Admin**      | `admin@smartfactory.local`        | `Admin@123` | Full system access including User Management |
-| **Supervisor** | `supervisor@smartfactory.local`   | `Super@123` | Machines, Work Orders, Production, Downtime, Reports & CSV |
-| **Operator**   | `operator@smartfactory.local`     | `Oper@123`  | Dashboard, View Machines/Orders, Log Production, Report/Resolve Downtime |
+| Role | Email | Password | Access Level |
+|---|---|---|---|
+| **Admin** | `admin@smartfactory.local` | `Admin@123` | Full system access including User Management |
+| **Supervisor** | `supervisor@smartfactory.local` | `Super@123` | Machines, Work Orders, Production, Downtime, Reports & CSV |
+| **Operator** | `operator@smartfactory.local` | `Oper@123` | Dashboard, View Machines/Orders, Log Production, Report/Resolve Downtime |
 
 ---
 
@@ -184,10 +228,10 @@ smartfactory/
 
 ---
 
-## Verification & Testing
+## Automated CI & Verification
 
-- **PHP Syntax Check (`php -l`)**: `31 / 31` files passed (`0` errors)
-- **End-to-End Integration, Security & RBAC Suite**: `100%` passing against live XAMPP Apache + MariaDB 10.4.32 + PHP 8.2.12 (covering PDO/FKs, auth guards, brute-force lockout, CSRF `403`, CSP/security headers, `setup.php` lock, CRUD, transactional production limits & duplicate blocking, downtime transitions, all 7 reports, CSV export, and all 3 roles).
+- **GitHub Actions CI (`.github/workflows/ci.yml`)**: Automatically spins up **MariaDB 10.6** and **PHP 8.2** on every push/PR to `main`, runs `php -l` across all 31 PHP files, imports `schema.sql` & `seed.sql`, and executes `tests/ci_test.php` (31 end-to-end integration, security, and RBAC assertions).
+- **Local Verification**: Verified against XAMPP Apache + MariaDB 10.4.32 + PHP 8.2.12.
 
 ---
 
